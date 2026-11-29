@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steady English — Next-Gen AI & Tamil Fluency Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="./icon-512.svg" />
+  <link rel="apple-touch-icon" href="./icon-512.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("steady_theme") || "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div id="confettiContainer" class="confetti-container"></div>
+  <div id="motivationToast" class="motivation-popup" style="display:none;">
+    <div class="motive-icon" id="motiveIcon">🎉</div>
+    <div class="motive-body">
+      <strong id="motiveTitle">Awesome Progress!</strong>
+      <p id="motiveMessage">You earned +10 XP! Keep going to unlock your next badge.</p>
+      <div class="motive-next-goal" id="motiveNextGoal">Next Goal: 2/5 Daily Tasks Complete</div>
+    </div>
+  </div>
+
+  <!-- LOGIN / SIGNUP SCREEN -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-showcase-shell">
+      <div class="auth-visual-pane">
+        <div class="auth-visual-top">
+          <span class="glass-chip">✨ AI + Tamil Bilingual Studio</span>
+          <button type="button" id="authThemeBtn" class="theme-pill-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
+        <div class="auth-illustration">
+          <svg viewBox="0 0 360 270" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cardGrad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1" /><stop offset="100%" stop-color="#ec4899" /></linearGradient>
+              <linearGradient id="cardGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4" /><stop offset="100%" stop-color="#10b981" /></linearGradient>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047" /><stop offset="100%" stop-color="#f59e0b" /></linearGradient>
+            </defs>
+            <circle cx="180" cy="135" r="115" fill="rgba(255,255,255,0.08)" />
+            <circle cx="180" cy="135" r="82" fill="rgba(255,255,255,0.08)" />
+            <rect x="26" y="42" width="132" height="58" rx="16" fill="url(#cardGrad1)" />
+            <circle cx="52" cy="71" r="14" fill="rgba(255,255,255,0.22)" />
+            <text x="43" y="76" fill="#fff" font-size="13" font-weight="bold">EN</text>
+            <rect x="76" y="58" width="66" height="9" rx="4.5" fill="#ffffff" />
+            <rect x="76" y="74" width="46" height="8" rx="4" fill="rgba(255,255,255,0.65)" />
+            <rect x="196" y="152" width="138" height="62" rx="16" fill="url(#cardGrad2)" />
+            <circle cx="222" cy="183" r="14" fill="rgba(255,255,255,0.25)" />
+            <text x="215" y="188" fill="#fff" font-size="14" font-weight="bold">த</text>
+            <rect x="246" y="170" width="72" height="9" rx="4.5" fill="#ffffff" />
+            <rect x="246" y="187" width="52" height="8" rx="4" fill="rgba(255,255,255,0.75)" />
+            <rect x="118" y="92" width="124" height="96" rx="22" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+            <polygon points="180,108 224,126 180,144 136,126" fill="url(#goldGrad)" />
+            <rect x="158" y="135" width="44" height="12" rx="4" fill="#fbbf24" />
+            <line x1="220" y1="126" x2="220" y2="152" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+            <circle cx="220" cy="154" r="4" fill="#fde047" />
+            <rect x="144" y="160" width="6" height="14" rx="3" fill="#38bdf8" />
+            <rect x="156" y="154" width="6" height="22" rx="3" fill="#f472b6" />
+            <rect x="168" y="150" width="6" height="28" rx="3" fill="#fde047" />
+            <rect x="180" y="155" width="6" height="20" rx="3" fill="#34d399" />
+            <rect x="192" y="152" width="6" height="25" rx="3" fill="#a78bfa" />
+            <rect x="204" y="160" width="6" height="14" rx="3" fill="#38bdf8" />
+          </svg>
+        </div>
+        <div class="auth-visual-copy">
+          <h2>Master Spoken English with Tamil Clarity.</h2>
+          <p>Interactive voice coaching, live AI roleplay conversations, and a smart personal vocabulary studio designed for daily confidence.</p>
+          <div class="feature-pills-row">
+            <span>🎙️ AI Voice Partner</span>
+            <span>🔊 Native Tamil Audio</span>
+            <span>📓 Smart Notebook</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-brand-badge">🎓 STEADY ENGLISH STUDIO</div>
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to open your personalized fluency workspace.</p>
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Sign In</button>
+          <button type="button" id="tabSignup" class="auth-tab" onclick="switchAuthMode('signup')">Create Account</button>
+        </div>
+        <div id="authForm">
+          <div id="nameFieldGroup" class="form-group" style="display:none;">
+            <label for="authName">Your Full Name</label>
+            <input type="text" id="authName" placeholder="e.g., Vijay" />
+          </div>
+          <div class="form-group">
+            <label for="authEmail">Email ID</label>
+            <input type="email" id="authEmail" placeholder="you@gmail.com" onkeydown="if(event.key==='Enter') handleEmailAuth()" />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="Enter your password" onkeydown="if(event.key==='Enter') handleEmailAuth()" />
+          </div>
+          <div id="authError" class="auth-error"></div>
+          <button type="button" id="authSubmitBtn" class="primary-cta full-width" onclick="handleEmailAuth()">Sign In to My Workspace →</button>
+        </div>
+        <div class="auth-divider"><span>OR QUICK GOOGLE EMAIL LOGIN</span></div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <input type="email" id="quickGoogleEmail" placeholder="Enter your Gmail ID (e.g., name@gmail.com)" onkeydown="if(event.key==='Enter') quickGoogleLogin()" />
+        </div>
+        <button type="button" class="google-fallback-btn" onclick="quickGoogleLogin()">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="18" height="18" />
+          <span>Continue with Google Email ID</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP WORKSPACE -->
+  <div id="mainApp" class="page-bg" style="display:none;">
+    <div class="app-shell">
+      <nav class="user-navbar">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div>
+            <strong id="userDisplayName">Learner</strong>
+            <span id="userDisplayEmail" class="user-email">user@gmail.com</span>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <span id="streakPill" class="streak-pill" title="Consecutive Days Practiced">🔥 1 Day Streak</span>
+          <button type="button" id="themeToggleBtn" class="theme-pill-btn" onclick="toggleTheme()" title="Switch Light / Dark Mode">🌙 Dark Mode</button>
+          <button type="button" id="unlockMicTabBtn" class="btn-outline" onclick="openStandaloneTab()">🎙️ Full Tab (Mic)</button>
+          <button type="button" class="btn-logout" onclick="logoutUser()">Sign Out</button>
+        </div>
+      </nav>
+
+      <header class="hero-banner">
+        <div class="hero-content">
+          <div class="badge-pill">✨ AI Bilingual English & Tamil Studio</div>
+          <h1>Hello, <span id="heroFirstName">Learner</span>! Ready to speak?</h1>
+          <p>Focus on a category below, listen to natural Female/Male voices with Tamil translations, and complete your 5 daily fluency missions.</p>
+          <div class="xp-row">
+            <span id="rankBadge" class="rank-tag">🌱 Beginner</span>
+            <div class="progress-track"><div id="xpBarFill" class="progress-fill"></div></div>
+            <span id="xpText" class="xp-label">0 / 100 XP</span>
+          </div>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 260 200" width="230" height="175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroBook1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#818cf8" /></linearGradient>
+              <linearGradient id="heroBook2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f472b6" /><stop offset="100%" stop-color="#fb7185" /></linearGradient>
+              <linearGradient id="heroBook3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#34d399" /><stop offset="100%" stop-color="#10b981" /></linearGradient>
+            </defs>
+            <circle cx="130" cy="100" r="88" fill="rgba(255,255,255,0.12)" />
+            <circle cx="195" cy="44" r="22" fill="#fde047" opacity="0.9" />
+            <rect x="24" y="34" width="84" height="36" rx="12" fill="rgba(255,255,255,0.22)" />
+            <circle cx="44" cy="52" r="5" fill="#fde047" />
+            <circle cx="62" cy="52" r="5" fill="#38bdf8" />
+            <circle cx="80" cy="52" r="5" fill="#f472b6" />
+            <rect x="46" y="142" width="168" height="22" rx="8" fill="url(#heroBook1)" />
+            <rect x="54" y="147" width="152" height="11" rx="4" fill="#e0f2fe" />
+            <rect x="58" y="118" width="144" height="22" rx="8" fill="url(#heroBook2)" />
+            <rect x="66" y="123" width="128" height="11" rx="4" fill="#ffe4e6" />
+            <rect x="70" y="94" width="120" height="22" rx="8" fill="url(#heroBook3)" />
+            <rect x="78" y="99" width="104" height="11" rx="4" fill="#d1fae5" />
+            <polygon points="130,36 196,64 130,90 64,64" fill="#0f172a" />
+            <rect x="100" y="74" width="60" height="16" rx="5" fill="#1e293b" />
+            <line x1="190" y1="64" x2="190" y2="96" stroke="#facc15" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="190" cy="99" r="5" fill="#facc15" />
+          </svg>
+        </div>
+      </header>
+
+      <section id="wotdBanner" class="wotd-card"></section>
+
+      <section class="motivation-bar">
+        <div class="daily-mission-box">
+          <div class="mission-top">
+            <span>🔥 <strong>Today's Fluency Mission:</strong> <span id="dailyGoalText">0 / 5 Tasks Completed</span></span>
+            <span id="dailyGoalPercent" class="mission-pct">0%</span>
+          </div>
+          <div class="mission-track"><div id="dailyGoalFill" class="mission-fill"></div></div>
+        </div>
+        <div class="badges-strip" id="badgesStrip">
+          <div class="trophy-pill" id="badge-listener" title="Finish listening to a full word card">🎧 Listener</div>
+          <div class="trophy-pill" id="badge-speaker" title="Practice speaking with your microphone">🎙️ Speaker</div>
+          <div class="trophy-pill" id="badge-writer" title="Write and check a sentence">✍️ Writer</div>
+          <div class="trophy-pill" id="badge-quiz" title="Complete a vocabulary quiz">🧠 Quiz Ace</div>
+          <div class="trophy-pill" id="badge-roleplay" title="Complete a 2-way AI roleplay">🎭 Roleplay Pro</div>
+        </div>
+      </section>
+
+      <section class="search-panel">
+        <label class="section-title" for="wordSearchInput">🔍 Instant Bilingual Dictionary (Type any English word for Tamil meaning, examples & voice)</label>
+        <div class="search-bar-row">
+          <input type="text" id="wordSearchInput" placeholder="Type any English word (e.g., Determination, Resilient, Gratifying)..." onkeydown="if(event.key==='Enter') searchUnknownWord()" />
+          <button type="button" id="searchWordBtn" class="primary-cta" onclick="searchUnknownWord()">✨ Search & Translate</button>
+        </div>
+        <div id="searchResultBox"></div>
+      </section>
+
+      <section class="metrics-grid">
+        <div class="metric-card m-blue"><span class="metric-icon">📘</span><div><strong id="wordsLearned">0</strong><span class="metric-label">Words Learned</span></div></div>
+        <div class="metric-card m-amber"><span class="metric-icon">📓</span><div><strong id="notebookCount">0</strong><span class="metric-label">Notebook Words</span></div></div>
+        <div class="metric-card m-emerald"><span class="metric-icon">🎯</span><div><strong id="quizzesFinished">0</strong><span class="metric-label">Quizzes Done</span></div></div>
+        <div class="metric-card m-purple"><span class="metric-icon">📈</span><div><strong id="accuracyStat">0%</strong><span class="metric-label">Accuracy</span></div></div>
+      </section>
+
+      <div class="workspace-tabs">
+        <button type="button" id="navStudyBtn" class="ws-tab active" onclick="switchWorkspaceTab('study')">📚 Daily 5 Words & Quiz</button>
+        <button type="button" id="navRoleplayBtn" class="ws-tab" onclick="switchWorkspaceTab('roleplay')">🎭 AI Roleplay Studio</button>
+        <button type="button" id="navNotebookBtn" class="ws-tab" onclick="switchWorkspaceTab('notebook')">📓 My Custom Notebook (<span id="nbTabBadge">0</span>)</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div id="tabSectionStudy">
+        <section class="selector-panel">
+          <div class="selector-group">
+            <label class="section-title">1. Choose Your Difficulty Level</label>
+            <div class="level-grid" id="levelPills">
+              <button type="button" class="lvl-btn lvl-beg active" onclick="selectLevel('Beginner', this)"><span class="lvl-emoji">🌱</span><div><strong>Beginner</strong><small>Core everyday words</small></div></button>
+              <button type="button" class="lvl-btn lvl-int" onclick="selectLevel('Intermediate', this)"><span class="lvl-emoji">🚀</span><div><strong>Intermediate</strong><small>Fluent workplace & life</small></div></button>
+              <button type="button" class="lvl-btn lvl-adv" onclick="selectLevel('Advanced', this)"><span class="lvl-emoji">👑</span><div><strong>Advanced</strong><small>Executive & expressive</small></div></button>
+            </div>
+            <input type="hidden" id="level" value="Beginner" />
+          </div>
+
+          <div class="selector-group">
+            <div class="cat-header-bar">
+              <label class="section-title" style="margin:0;">2. Choose a Study Topic (Click to Focus)</label>
+              <div class="cat-controls-right">
+                <div class="layout-mini-toggle" id="catLayoutToggle">
+                  <button type="button" id="catCardsModeBtn" class="mini-toggle-btn active" onclick="switchCategoryLayout('cards')">🎨 Cards</button>
+                  <button type="button" id="catTableModeBtn" class="mini-toggle-btn" onclick="switchCategoryLayout('table')">📋 Table</button>
+                </div>
+                <button type="button" id="resetCatBtn" class="btn-outline" style="display:none;" onclick="showAllCategories()">🔄 Change Category</button>
+              </div>
+            </div>
+            <div id="focusedCategoryBanner" class="focused-cat-card" style="display:none;"></div>
+            <div id="categoryCardsGrid" class="category-cards-grid"></div>
+            <div id="categoryTableWrapper" class="table-responsive" style="display:none;">
+              <table class="category-table">
+                <thead><tr><th>Category</th><th>What You'll Learn</th><th>Sample Words</th><th style="text-align:right;">Select</th></tr></thead>
+                <tbody id="categoryTableBody"></tbody>
+              </table>
+            </div>
+            <input type="hidden" id="category" value="" />
+          </div>
+
+          <div class="action-bar">
+            <div class="voice-controls-group">
+              <div class="gender-toggle">
+                <button type="button" id="genderFemaleBtn" class="gender-btn active" onclick="selectVoiceGender('female')">👩 Female Voice</button>
+                <button type="button" id="genderMaleBtn" class="gender-btn" onclick="selectVoiceGender('male')">👨 Male Voice</button>
+              </div>
+              <select id="voiceSelect" aria-label="Select Voice"></select>
+            </div>
+            <button id="generateBtn" class="primary-cta" onclick="generateWords()">✨ Generate 5 Study Words</button>
+          </div>
+        </section>
+
+        <div id="viewToggleBar" class="view-switcher" style="display: none;">
+          <button id="listViewBtn" class="tab-btn active" onclick="switchView('list')">📚 Detailed Study Cards</button>
+          <button id="flashcardViewBtn" class="tab-btn" onclick="switchView('flashcard')">🃏 3D Interactive Flashcards</button>
+        </div>
+
+        <div id="status" class="status-toast">Pick any colorful category above to focus on your topic, then generate 5 daily study words!</div>
+        <main id="output"></main>
+        <section id="quizContainer"></section>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="tabSectionRoleplay" style="display:none;">
+        <section class="selector-panel">
+          <div class="rp-banner-header">
+            <div>
+              <span class="badge-pill" style="background:rgba(124,58,237,0.12); color:#7c3aed; border-color:rgba(124,58,237,0.25);">🎭 Live Conversation Simulator</span>
+              <h2 style="margin:6px 0 4px;">Real-Life AI Roleplay Studio</h2>
+              <p class="muted-text" style="font-size:14px; margin:0;">Select a real-world scene. Your AI partner speaks first, listens to your voice reply, polishes your grammar, and responds naturally.</p>
+            </div>
+            <svg viewBox="0 0 120 90" width="110" height="82" aria-hidden="true">
+              <rect x="8" y="10" width="66" height="40" rx="12" fill="#6366f1" />
+              <circle cx="28" cy="30" r="4" fill="#fff" /><circle cx="41" cy="30" r="4" fill="#fff" /><circle cx="54" cy="30" r="4" fill="#fff" />
+              <rect x="46" y="40" width="66" height="40" rx="12" fill="#ec4899" />
+              <rect x="60" y="54" width="38" height="5" rx="2.5" fill="#fff" />
+              <rect x="60" y="64" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.75)" />
+            </svg>
+          </div>
+          <div class="roleplay-scenarios" id="scenarioGrid"></div>
+          <div id="roleplayStage" class="roleplay-stage" style="display:none;">
+            <div class="rp-header">
+              <strong id="rpScenarioTitle">Scenario</strong>
+              <span id="rpTurnBadge" class="badge-pill" style="background:rgba(99,102,241,0.15); color:var(--primary);">Turn 1</span>
+            </div>
+            <div id="rpChatHistory" class="rp-chat-box"></div>
+            <div class="rp-controls">
+              <button type="button" id="rpMicBtn" class="btn-speak-partner" onclick="speakRoleplayTurn()">🎙️ Speak My Reply (Mic)</button>
+              <input type="text" id="rpTextInput" placeholder="Or type your reply here..." onkeydown="if(event.key==='Enter') submitTypedRoleplay()" />
+              <button type="button" class="primary-cta" onclick="submitTypedRoleplay()">Send →</button>
+            </div>
+            <div id="rpStatus" class="feedback-box" style="display:block; margin-top:10px;"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="tabSectionNotebook" style="display:none;">
+        <section class="selector-panel">
+          <div class="card-top">
+            <div>
+              <h2 style="margin:0;">📓 My Personal Vocabulary Notebook</h2>
+              <p class="muted-text" style="margin:4px 0 0; font-size:13px;">Saved exclusively to your account (<span id="nbOwnerEmail"></span>).</p>
+            </div>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" id="nbPracticeBtn" class="btn-speak-partner" onclick="toggleNotebookFlashcards()">🃏 Flashcard Practice</button>
+              <button type="button" class="btn-soft" onclick="exportNotebookTxt()">⬇️ Export Notes</button>
+            </div>
+          </div>
+          <div class="nb-add-form">
+            <input type="text" id="nbCustomWord" placeholder="English word (e.g., Perseverance)" />
+            <input type="text" id="nbCustomTamil" placeholder="Tamil meaning (or leave blank to auto-fetch)" />
+            <input type="text" id="nbCustomExample" placeholder="Example sentence (optional)" />
+            <button type="button" class="primary-cta" onclick="addCustomWordToNotebook()">+ Add to Notebook</button>
+          </div>
+          <div style="margin-top:14px;">
+            <input type="text" id="nbFilterInput" class="nb-filter-input" placeholder="🔎 Filter your saved notebook words by English or Tamil..." oninput="renderNotebook()" />
+          </div>
+        </section>
+        <div id="notebookFlashcardArea" style="display:none; margin-bottom:18px;"></div>
+        <div id="notebookListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/index.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

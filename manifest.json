@@ -1,0 +1,25 @@
+{
+  "name": "Steady English \u2014 AI & Tamil Fluency Studio",
+  "short_name": "Steady English",
+  "description": "Master spoken English with Tamil clarity, AI voice coaching, live roleplay simulations, and a smart personal vocabulary notebook.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b19",
+  "theme_color": "#4f46e5",
+  "categories": [
+    "education",
+    "books",
+    "productivity"
+  ],
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "./icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
