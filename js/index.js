@@ -408,15 +408,22 @@ function renderNotebookFlashcard() {
 }
 function exportNotebookTxt() {
   if (!stats.notebook.length) { alert("Your notebook is empty—save a few words before exporting!"); return; }
-  const lines = [`STEADY ENGLISH — PERSONAL VOCABULARY NOTEBOOK`, `Learner: ${currentUser?.email || "Guest"} | Exported: ${new Date().toLocaleDateString()}`, `============================================================
-`];
-  stats.notebook.forEach((item, idx) => { lines.push(`${idx + 1}. ${item.word} (${item.tamil})`); lines.push(`   Meaning: ${item.meaning}`); lines.push(`   Example: ${item.example}
-`); });
-  const blob = new Blob([lines.join("
-")], { type: "text/plain;charset=utf-8" });
+  const lines = [
+    "STEADY ENGLISH — PERSONAL VOCABULARY NOTEBOOK",
+    "Learner: " + (currentUser?.email || "Guest") + " | Exported: " + new Date().toLocaleDateString(),
+    "============================================================\n"
+  ];
+  stats.notebook.forEach((item, idx) => {
+    lines.push(`${idx + 1}. ${item.word} (${item.tamil})`);
+    lines.push(`   Meaning: ${item.meaning}`);
+    lines.push(`   Example: ${item.example}\n`);
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = "Steady_English_Notebook.txt"; a.click();
+  a.href = url;
+  a.download = "Steady_English_Notebook.txt";
+  a.click();
   URL.revokeObjectURL(url);
 }
 function renderNotebook() {
@@ -506,7 +513,7 @@ function processRoleplayReply(userText) {
   if (!activeRoleplay.scenario) return;
   const chatBox = document.getElementById("rpChatHistory");
   const statusEl = document.getElementById("rpStatus");
-  let polished = userText.charAt(0).toUpperCase() + userText.slice(1).replace(/i/g, "I");
+  let polished = userText.charAt(0).toUpperCase() + userText.slice(1).replace(/\bi\b/g, "I");
   if (!/[.!?]$/.test(polished)) polished += ".";
   chatBox.innerHTML += `<div class="chat-msg chat-user"><strong>👤 You:</strong> ${escapeHtml(userText)}<div style="font-size:11px; color:#fde047; margin-top:4px;">✨ Polished: "${escapeHtml(polished)}"</div></div>`;
   activeRoleplay.turnIndex += 1;
@@ -1004,9 +1011,10 @@ async function startInteractiveSpeakingPartner(item, feedbackId) {
   });
 }
 function analyzeAndCorrectSentence(rawText, item) {
-  let polished = rawText.charAt(0).toUpperCase() + rawText.slice(1).replace(/i/g, "I");
+  let polished = rawText.charAt(0).toUpperCase() + rawText.slice(1).replace(/\bi\b/g, "I");
   if (!/[.!?]$/.test(polished)) polished += ".";
-  const hasTargetWord = new RegExp(`\b${item.word.replace(/[.*+?^${}()|[\]\]/g, "\$&")}\b`, "i").test(rawText);
+  const escapedTarget = item.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasTargetWord = new RegExp(`\\b${escapedTarget}\\b`, "i").test(rawText);
   if (!hasTargetWord) return { passed: false, color: "#f59e0b", coachReply: `Good effort, but try including the word "${item.word}" in your sentence!`, spokenFeedback: `Good effort, but try including the word ${item.word}.`, corrected: item.example };
   return { passed: true, color: "#10b981", coachReply: `Excellent! Clear usage of "${item.word}".`, spokenFeedback: `Excellent! Your sentence sounds great.`, corrected: polished };
 }
@@ -1111,7 +1119,7 @@ function startQuiz(mode) {
     let correctAnswer = mode === "tamil" ? `${target.tamil} (${target.phonetic})` : target.word;
     let options = mode === "tamil" ? [...new Set(currentWordsData.map(w => `${w.tamil} (${w.phonetic})`))] : [...new Set(currentWordsData.map(w => w.word))];
     options.sort(() => Math.random() - 0.5);
-    const escapedWord = target.word.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+    const escapedWord = target.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     card.innerHTML = `<p class="muted-text" style="font-size:12px;">QUESTION ${currentQuestion + 1} OF ${currentWordsData.length}</p><h3>${mode === "tamil" ? `What is the Tamil meaning of "${escapeHtml(target.word)}"?` : `Fill in the blank: "${escapeHtml(target.example.replace(new RegExp(escapedWord, "gi"), "______"))}"`}</h3>`;
     let answered = false;
     options.forEach(opt => {
